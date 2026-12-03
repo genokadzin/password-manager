@@ -1,0 +1,4 @@
+html, body { background: transparent; }
+.bar { margin: 2px; background: var(--bg); border: 1px solid var(--field-border); border-radius: 6px; padding: 12px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 8px 28px rgba(0,0,0,.28); }
+.acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.acts .never { margin-left: auto; }

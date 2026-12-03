@@ -1,0 +1,11 @@
+html, body { background: transparent; }
+.menu { background: var(--bg); border: 1px solid var(--field-border); border-radius: 6px; overflow: hidden; }
+.head { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 10px; border-bottom: 1px solid var(--border); }
+.note { padding: 6px 10px; border-bottom: 1px solid var(--border); }
+.list { max-height: 300px; overflow-y: auto; }
+.item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px 10px; min-height: 44px; border: 0; background: transparent; text-align: left; cursor: pointer; }
+.item[aria-selected="true"], .item:hover { background: var(--selected); }
+.item .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item .u { color: var(--ink-2); font-size: 12px; line-height: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.unlock { padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.empty { padding: 10px; }

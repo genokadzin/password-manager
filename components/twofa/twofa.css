@@ -1,0 +1,223 @@
+/* 2FA: one card, one row per account. Tokens only (app/globals.css). */
+
+.tf-search {
+  max-width: 320px;
+  margin-bottom: var(--frame-gap);
+}
+
+.tf-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.tf-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: 56px;
+  padding: var(--sp-2) var(--pad);
+}
+.tf-item + .tf-item {
+  border-top: 1px solid var(--border);
+}
+
+/* Backup codes: "5 backup codes" under the account name opens them under the row, each a button that copies it.
+   They line up with the account name (logo 28 + the row gap). */
+.tf-backup-toggle {
+  display: block;
+  padding: 2px 0 0;
+  border: 0;
+  background: none;
+  font-size: var(--fs-s);
+  line-height: var(--lh-s);
+  color: var(--link);
+  cursor: pointer;
+}
+.tf-backup-toggle:hover {
+  text-decoration: underline;
+}
+.tf-backup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0 var(--pad) var(--sp-3) calc(var(--pad) + 28px + var(--sp-3));
+}
+.tf-backup-text,
+.tf-backup-slots .input {
+  font-family: var(--font-code);
+}
+
+.tf-logo {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r);
+  background: var(--raised);
+  color: var(--ink);
+  font-size: var(--fs-m);
+  font-weight: var(--fw-b);
+}
+
+.tf-names {
+  flex: 1;
+  min-width: 0;
+}
+.tf-service,
+.tf-account {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tf-service {
+  font-size: var(--fs-m);
+  line-height: var(--lh-m);
+  color: var(--ink);
+}
+.tf-account {
+  font-size: var(--fs-s);
+  line-height: var(--lh-s);
+  color: var(--ink-2);
+}
+
+/* The code: the one large number of the row (a KPI, in DESIGN.md terms). A click copies it. */
+.tf-code {
+  flex: none;
+  padding: 0 var(--sp-1);
+  border-radius: var(--r);
+  font-size: var(--fs-l);
+  line-height: var(--lh-l);
+  font-weight: var(--fw-b);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tf-code:hover {
+  background: var(--raised);
+}
+/* The last 5 seconds: quieter, so nobody starts typing a code that is about to change */
+.tf-code[data-ending] {
+  color: var(--ink-2);
+}
+.tf-code-static {
+  cursor: default;
+}
+.tf-code-static:hover {
+  background: transparent;
+}
+
+.tf-ring {
+  flex: none;
+}
+.tf-ring circle {
+  fill: none;
+  stroke-width: 2;
+}
+.tf-ring-track {
+  stroke: var(--border);
+}
+.tf-ring-time {
+  stroke: var(--ink-2);
+  transition: stroke-dashoffset 1s linear;
+}
+
+.tf-copy {
+  flex: none;
+  min-width: 84px;
+}
+.tf-edit {
+  flex: none;
+  justify-content: center;
+  width: var(--h-control);
+  height: var(--h-control);
+  color: var(--ink-2);
+}
+.tf-edit:hover {
+  color: var(--ink);
+}
+.tf-broken {
+  font-size: var(--fs-s);
+  color: var(--ink-2);
+}
+
+/* Add / edit */
+.tf-form {
+  display: grid;
+  gap: var(--sp-3);
+  margin-top: var(--sp-3);
+}
+.tf-key {
+  font-family: var(--font-code);
+}
+.tf-key::placeholder {
+  font-family: var(--font-ui);
+}
+.tf-preview {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.tf-preview-label {
+  font-size: var(--fs-s);
+  color: var(--ink-2);
+}
+.tf-error {
+  font-size: var(--fs-s);
+  line-height: var(--lh-s);
+  color: var(--bad);
+}
+.tf-note {
+  font-size: var(--fs-s);
+  line-height: var(--lh-s);
+  color: var(--ink-2);
+}
+.tf-backup-field {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.tf-backup-field legend {
+  padding: 0;
+  margin-bottom: var(--sp-1);
+}
+.tf-backup-slots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-2);
+}
+.tf-acts {
+  display: flex;
+  gap: var(--sp-2);
+  margin-top: var(--sp-1);
+}
+.tf-delete {
+  margin-left: auto;
+}
+
+@media (max-width: 760px) {
+  .tf-search {
+    max-width: none;
+  }
+  .tf-row {
+    gap: var(--sp-2);
+    padding: var(--sp-2) var(--pad);
+  }
+  .tf-backup {
+    padding-left: calc(var(--pad) + 28px + var(--sp-2));
+  }
+  .tf-copy {
+    min-width: 0;
+    width: var(--h-control);
+    padding: 0;
+  }
+  .tf-copy-text {
+    display: none;
+  }
+}

@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+.vercel
+# your extension's private signing key and its generated settings: never commit
+extension/key.pem
+extension/config.json
+extension/app/
+public/extension.zip
