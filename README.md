@@ -17,6 +17,21 @@ Claude Code.
 - **2FA codes**: save the 2FA key of any account (or paste the QR link) and get its live 6-digit code, with backup codes.
 - One-time codes of saved logins show next to the password and fill on the code screen.
 
+## The easy way: let Claude Code set it up
+
+Open [Claude Code](https://claude.com/claude-code) (or Cursor / Codex) in an empty folder and paste:
+
+```
+Set up my own password manager from https://github.com/genokadzin/password-manager.
+Clone it and follow its CLAUDE.md.
+```
+
+It does the install, the database, the deploy and the extension build itself, and only asks you for what needs a person:
+a free Supabase and Vercel account, a Supabase access token, one browser login to Vercel, and two clicks in Chrome to
+load the extension. Your master password you pick yourself, in your browser, at the end; the AI never sees it.
+
+Prefer doing it by hand? The steps are below.
+
 ## How the security works
 
 ```
